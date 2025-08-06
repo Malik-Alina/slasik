@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLASIK - Look Sharp. Stay Bold.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: white;
+            color: #333;
+            overflow: hidden;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .slide {
+            display: none;
+            padding: 1rem;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            background: white;
+            animation: slideIn 0.8s ease-in-out;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-content {
+            max-width: min(90vw, 900px);
+            width: 100%;
+            margin: 0 auto;
+            padding: 0.5rem;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: clamp(0.5rem, 2vw, 1rem);
+            animation: fadeInUp 1s ease-out;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 6vw, 2.5rem);
+            color: #34495e;
+            margin-bottom: clamp(0.8rem, 3vw, 1.5rem);
+            animation: fadeInUp 1s ease-out 0.2s both;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: #555;
+            margin-bottom: clamp(0.5rem, 2vw, 1rem);
+            animation: fadeInUp 1s ease-out 0.4s both;
+            line-height: 1.3;
+        }
+
+        p, li {
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            line-height: 1.5;
+            margin-bottom: clamp(0.4rem, 1.5vw, 0.8rem);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: #e74c3c;
+            font-weight: 300;
+            margin-bottom: clamp(1rem, 3vw, 2rem);
+            font-style: italic;
+        }
+
+        .logo-placeholder {
+            background-image: url(logo.jpg);
+            object-fit: center;
+            background-position: center;
+            background-size: contain;
+            width: clamp(120px, 30vw, 200px);
+            height: clamp(120px, 30vw, 200px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: clamp(0.8rem, 3vw, 1.2rem);
+            margin: clamp(1rem, 3vw, 2rem) auto;
+            border: 3px solid #34495e;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: clamp(0.8rem, 3vw, 2rem);
+            margin: clamp(1rem, 3vw, 2rem) 0;
+        }
+
+        .product-card {
+            background: #f8f9fa;
+            padding: clamp(0.8rem, 3vw, 1.5rem);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .sunglasses-img {
+            width: 100%;
+            height: clamp(100px, 20vw, 150px);
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: clamp(10px, 3vw, 30px);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: clamp(0.3rem, 2vw, 1rem);
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: clamp(8px 12px, 2vw 3vw, 12px 20px);
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: clamp(10px, 3vw, 30px);
+            right: clamp(10px, 3vw, 30px);
+            background: rgba(52, 152, 219, 0.9);
+            color: white;
+            padding: clamp(5px 8px, 2vw 2.5vw, 10px 15px);
+            border-radius: 20px;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            z-index: 1000;
+        }
+
+        .features-list {
+            text-align: left;
+            max-width: min(90vw, 600px);
+            margin: clamp(1rem, 3vw, 2rem) auto;
+        }
+
+        .features-list li {
+            background: #f8f9fa;
+            margin: clamp(0.5rem, 2vw, 1rem) 0;
+            padding: clamp(0.6rem, 2.5vw, 1rem);
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .qr-code {
+            width: clamp(100px, 25vw, 150px);
+            height: clamp(100px, 25vw, 150px);
+            margin: clamp(1rem, 3vw, 2rem) auto;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .team-info {
+            position: fixed;
+            bottom: clamp(10px, 3vw, 30px);
+            left: clamp(10px, 3vw, 30px);
+            background: rgba(44, 62, 80, 0.9);
+            color: white;
+            padding: clamp(8px, 2.5vw, 15px);
+            border-radius: 10px;
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+            max-width: min(90vw, 250px);
+            line-height: 1.3;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .accent-color {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        /* Responsive images */
+        .slide img {
+            max-width: 100%;
+            height: auto;
+            width: clamp(250px, 60vw, 400px);
+            height: clamp(150px, 30vw, 200px);
+            object-fit: cover;
+            border-radius: 15px;
+            margin: clamp(1rem, 3vw, 2rem) auto;
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 0.5rem;
+            }
+            
+            .slide-content {
+                padding: 0.25rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .navigation {
+                bottom: 15px;
+                gap: 0.5rem;
+            }
+            
+            .nav-btn {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+
+            .team-info {
+                position: relative;
+                left: auto;
+                bottom: auto;
+                margin-top: 1rem;
+                width: 100%;
+                max-width: none;
+            }
+
+            .logo-placeholder {
+                margin: 1rem auto;
+            }
+        }
+
+        /* Very small screens */
+        @media (max-width: 480px) {
+            .slide {
+                padding: 0.25rem;
+            }
+
+            .product-card {
+                padding: 0.8rem;
+            }
+
+            .features-list li {
+                padding: 0.6rem;
+                margin: 0.5rem 0;
+            }
+
+            .team-info {
+                font-size: 0.7rem;
+                padding: 8px;
+            }
+        }
+
+        /* Landscape mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .slide {
+                padding: 0.25rem;
+            }
+
+            .slide-content {
+                transform: scale(0.8);
+                transform-origin: center top;
+            }
+
+            .navigation {
+                bottom: 5px;
+            }
+
+            .slide-counter {
+                top: 5px;
+                right: 5px;
+            }
+
+            .team-info {
+                bottom: 5px;
+                left: 5px;
+                font-size: 0.7rem;
+                padding: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow-container">
+        <!-- Slide 1: Cover Slide -->
+        <div class="slide active">
+            <div class="slide-content">
+                <h1>SLASIK</h1>
+                <p class="tagline">Look Sharp. Stay Bold.</p>
+                <div class="logo-placeholder">
+                    <!-- [BRAND LOGO HERE] -->
+                </div>
+                <h3>Business Presentation / Brand Strategy</h3>
+                <p><strong>Prof. Ahmad Ashraf</strong></p>
+                <p>August 2025</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Brand Snapshot -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Brand Snapshot</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=300" alt="Modern Sunglasses" class="sunglasses-img">
+                        <h3>Founded 2025</h3>
+                        <p>Pakistan</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=300" alt="Online Brand" class="sunglasses-img">
+                        <h3>100% Online</h3>
+                        <p>Sunglasses Brand</p>
+                    </div>
+                </div>
+                <h3><span class="highlight">Style</span> + <span class="accent-color">UV Protection</span> + <span class="highlight">Affordability</span></h3>
+                <p>Target: <strong>Youth & Fashion Enthusiasts (16–40)</strong></p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Vision & Mission -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Vision & Mission</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300" alt="Mission" class="sunglasses-img">
+                        <h3 class="accent-color">Mission</h3>
+                        <p>To empower individuals with protective, stylish eyewear</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=300" alt="Vision" class="sunglasses-img">
+                        <h3 class="highlight">Vision</h3>
+                        <p>Become the leading affordable designer eyewear brand across <strong>South Asia, Middle East & Africa</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Product Lineup -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Product Lineup</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1583743089695-4b816a340f82?w=300" alt="UV400 Polarized" class="sunglasses-img">
+                        <h3>UV400 Polarized</h3>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=300" alt="Fashion Frames" class="sunglasses-img">
+                        <h3>Fashion Frames</h3>
+                        <p>Round, Square, Cat-eye, Oversized</p>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1556306653-d6ba8bbbc8dd?w=300" alt="Unisex Styles" class="sunglasses-img">
+                        <h3>Unisex & Sport</h3>
+                    </div>
+                </div>
+                <p><strong class="highlight">Coming Soon:</strong> Kids' Glasses & Blue-Light Blockers</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Target Audience -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Target Audience</h2>
+                <img src="https://images.unsplash.com/photo-1556306502-ec51c3c2ade1?w=400" alt="Target Audience" style="width: clamp(250px, 60vw, 300px); height: clamp(150px, 30vw, 200px); object-fit: cover; border-radius: 15px; margin: clamp(1rem, 3vw, 2rem) auto;">
+                <div class="features-list">
+                    <li><strong>Age:</strong> 16–40 | <strong>Income Group:</strong> B & C</li>
+                    <li><strong>Professions:</strong> Students, Influencers, Young Professionals</li>
+                    <li><strong>Cities:</strong> Lahore, Karachi, Islamabad, Faisalabad, Gujranwala</li>
+                    <li><strong>Traits:</strong> Trend-conscious, Social Media Active, Expressive</li>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: USPs -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>What Makes Us Different</h2>
+                <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?w=400" alt="Premium Sunglasses" style="width: clamp(250px, 60vw, 350px); height: clamp(150px, 30vw, 200px); object-fit: cover; border-radius: 15px; margin: clamp(1rem, 3vw, 2rem) auto;">
+                <div class="features-list">
+                    <li>Designer look at <span class="highlight">1/3 the price</span></li>
+                    <li><span class="accent-color">UV Protection</span> + Comfort</li>
+                    <li><span class="highlight">Influencer-driven</span> online presence</li>
+                    <li>Eco-friendly packaging</li>
+                    <li>Fast style updates aligned with trends</li>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Market Position -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Market Position</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <h3 class="accent-color">Direct Competitors</h3>
+                        <p>Optica, Urban Sole, Daraz sellers</p>
+                    </div>
+                    <div class="product-card">
+                        <h3 class="highlight">Indirect</h3>
+                        <p>Ray-Ban, Gucci, Dior</p>
+                    </div>
+                </div>
+                <h3>How We Win:</h3>
+                <div class="features-list">
+                    <li>Premium look, affordable price</li>
+                    <li>Fast delivery</li>
+                    <li>Local trend alignment</li>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Marketing Strategy -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Marketing Strategy</h2>
+                <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400" alt="Social Media Marketing" style="width: clamp(250px, 60vw, 350px); height: clamp(150px, 30vw, 200px); object-fit: cover; border-radius: 15px; margin: clamp(1rem, 3vw, 2rem) auto;">
+                <div class="features-list">
+                    <li><span class="accent-color">Digital First:</span> Instagram, TikTok, YouTube</li>
+                    <li><span class="highlight">Influencer Collaborations</span></li>
+                    <li>Seasonal Drops: Summer, Eid, Limited Editions</li>
+                    <li><span class="highlight">Pop-ups</span> at malls & festivals</li>
+                    <li>Partners: Daraz.pk, Servis Shoes</li>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Packaging & Identity -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Packaging & Identity</h2>
+                <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400" alt="Premium Packaging" style="width: clamp(250px, 60vw, 350px); height: clamp(150px, 30vw, 200px); object-fit: cover; border-radius: 15px; margin: clamp(1rem, 3vw, 2rem) auto;">
+                <div class="features-list">
+                    <li><span class="highlight">Matte black box</span> with gold logo</li>
+                    <li>Includes: Microfiber cloth, Thank-you card</li>
+                    <li><span class="accent-color">Look & Feel:</span> Bold, minimalist, Gen Z-aligned</li>
+                    <li>Sustainability: Eco-friendly materials</li>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Closing Statement -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Closing Statement</h2>
+                <div class="logo-placeholder">
+                    [BRAND LOGO HERE]
+                </div>
+                <h3 class="highlight">"Slasik is more than eyewear — it's a lifestyle."</h3>
+                <p>Merging <span class="accent-color">Fashion</span>, <span class="highlight">Function</span> & <span class="accent-color">Affordability</span></p>
+                <p><strong>Ready to scale across Pakistan and beyond.</strong></p>
+                
+                <!-- QR Code -->
+                <div style="margin: clamp(1rem, 3vw, 2rem) 0;">
+                    <h3>Connect with us:</h3>
+                    <canvas id="qrcode" class="qr-code"></canvas>
+                    <p>Scan to visit our Facebook page</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn" onclick="changeSlide(-1)">❮ Previous</button>
+        <button class="nav-btn" onclick="changeSlide(1)">Next ❯</button>
+    </div>
+
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / 10
+    </div>
+
+    <!-- Team Information -->
+    <div class="team-info">
+        <strong>Instructor:</strong> Prof. Ahmad Ashraf<br>
+        <strong>Group Members:</strong><br>
+        1. Dua Shahzad (Roll no 28)<br>
+        2. Kainat Shafeeq (Roll no 20)<br>
+        3. Zainab Saleem (Roll no 013)
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        // Generate QR Code
+        window.addEventListener('load', function() {
+            try {
+                const qr = new QRious({
+                    element: document.getElementById('qrcode'),
+                    value: 'https://www.facebook.com/share/19aC52RV67/?mibextid=wwXIfr',
+                    size: Math.min(150, window.innerWidth * 0.25),
+                    background: 'white',
+                    backgroundAlpha: 1,
+                    foreground: '#2c3e50',
+                    foregroundAlpha: 1,
+                    level: 'M',
+                    padding: 10
+                });
+            } catch (error) {
+                console.error('QR Code generation failed:', error);
+                // Fallback: create a simple QR code representation
+                const canvas = document.getElementById('qrcode');
+                const ctx = canvas.getContext('2d');
+                const size = Math.min(150, window.innerWidth * 0.25);
+                canvas.width = size;
+                canvas.height = size;
+                
+                // Draw a simple QR-like pattern as fallback
+                ctx.fillStyle = '#2c3e50';
+                ctx.fillRect(0, 0, size, size);
+                ctx.fillStyle = 'white';
+                ctx.fillRect(10, 10, size-20, size-20);
+                ctx.fillStyle = '#2c3e50';
+                ctx.font = Math.floor(size/12) + 'px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('QR CODE', size/2, size/2 - 10);
+                ctx.fillText('Facebook Link', size/2, size/2 + 10);
+            }
+        });
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        // Touch support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) changeSlide(1);
+            if (touchEndX > touchStartX + 50) changeSlide(-1);
+        }
+
+        // Responsive QR code on window resize
+        window.addEventListener('resize', function() {
+            const canvas = document.getElementById('qrcode');
+            if (canvas && window.QRious) {
+                try {
+                    const qr = new QRious({
+                        element: canvas,
+                        value: 'https://www.facebook.com/share/19aC52RV67/?mibextid=wwXIfr',
+                        size: Math.min(150, window.innerWidth * 0.25),
+                        background: 'white',
+                        backgroundAlpha: 1,
+                        foreground: '#2c3e50',
+                        foregroundAlpha: 1,
+                        level: 'M',
+                        padding: 10
+                    });
+                } catch (error) {
+                    console.log('QR resize failed, using fallback');
+                }
+            }
+        });
+
+        // Auto-advance slides (optional - uncomment to enable)
+        // setInterval(() => changeSlide(1), 10000);
+    </script>
+</body>
+</html>
